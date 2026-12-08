@@ -1,0 +1,73 @@
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #242424;
+  background: #fff;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+button { font: inherit; }
+.workspace { max-width: 880px; margin: 0 auto; padding: 36px 48px 24px; }
+.editor-header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+h1 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.025em; }
+.session-note, .editor-help { color: #6b6b6b; font-size: 12px; }
+.formatting-controls { display: flex; align-items: center; gap: 4px; margin: 28px 0 12px; }
+.formatting-controls button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #454545;
+  cursor: pointer;
+}
+.formatting-controls button:hover:not(:disabled) { background: #f3f3f3; }
+.formatting-controls button[aria-pressed="true"] { background: #eaeaea; color: #111; }
+.formatting-controls button:disabled { color: #aaa; cursor: default; }
+button:focus-visible { outline: 2px solid #506a9c; outline-offset: 2px; }
+.control-divider { width: 1px; height: 18px; background: #e5e5e5; margin: 0 8px; }
+.writing-canvas {
+  min-height: 65vh;
+  padding: 20px 4px;
+  font-size: 18px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  outline: none;
+}
+.writing-canvas:focus-visible { box-shadow: -2px 0 #e1e5ec; }
+.writing-canvas p { margin: 0 0 1em; }
+.editor-help { line-height: 1.6; margin: 24px 0 0; }
+@media (max-width: 600px) {
+  .workspace { padding: 24px 20px; }
+  .editor-header { flex-wrap: wrap; gap: 8px; }
+}
+
+/* Temporary feasibility controls and object rendering. */
+.prototype-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: #6b6b6b; }
+.prototype-controls button { border: 1px solid #ddd; border-radius: 5px; padding: 7px 10px; background: #fff; color: #454545; cursor: pointer; }
+.prototype-controls button:disabled { color: #aaa; cursor: default; }
+.writing-canvas table { border-collapse: collapse; table-layout: fixed; width: 100%; margin: 16px 0; }
+.writing-canvas td, .writing-canvas th { border: 1px solid #ccc; padding: 8px 12px; min-width: 40px; vertical-align: top; position: relative; }
+.writing-canvas td p, .writing-canvas th p { margin: 0; }
+.writing-canvas .selectedCell { background: #e8eef8; }
+.writing-canvas pre { background: #f6f6f6; border: 1px solid #e0e0e0; border-radius: 6px; padding: 16px; white-space: pre-wrap; tab-size: 2; }
+.writing-canvas code { font-family: Consolas, "Liberation Mono", monospace; font-size: 0.9em; }
+.writing-canvas .ProseMirror-selectednode { outline: 2px solid #506a9c; }
+.table-controls { margin: 14px 0 0; padding: 10px; border: 1px solid #e5e5e5; border-radius: 6px; }
+.table-controls legend { padding: 0 4px; }
+.table-controls p { flex-basis: 100%; margin: 4px 0 0; line-height: 1.5; }
+.equation-prototype { border: 1px solid #ddd; border-radius: 5px; padding: 2px 6px; position: relative; }
+.inline-equation { display: inline-flex; vertical-align: middle; max-width: 100%; }
+.display-equation { display: block; text-align: center; margin: 16px 0; padding: 12px; }
+.equation-prototype:focus-visible, .equation-prototype:focus-within { outline: 2px solid #506a9c; outline-offset: 2px; }
+.equation-prototype math-field { min-width: 3em; max-width: 100%; background: transparent; border: 0; font-size: 1.1em; }
+.equation-prototype math-field::part(menu-toggle), .equation-prototype math-field::part(virtual-keyboard-toggle) { display: none; }
+.equation-exit-hint { display: none; position: absolute; bottom: 100%; left: 0; white-space: nowrap; background: #fff; color: #454545; border: 1px solid #ddd; padding: 2px 6px; font: 11px/1.5 "Segoe UI", sans-serif; z-index: 1; }
+.equation-prototype:focus-within .equation-exit-hint { display: block; }
